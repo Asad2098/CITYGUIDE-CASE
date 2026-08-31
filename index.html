@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UrbanPulse Tokyo | 東京探索 City Guide</title>
+  <meta name="description" content="Discover Tokyo's iconic landmarks, tranquil shrines, Michelin-worthy street food, and vibrant neon districts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <span class="logo-kanji">東京</span>
+        <span class="logo-text">UrbanPulse <span class="accent">Tokyo</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#hero" class="nav-item active">Home</a>
+        <a href="#explore" class="nav-item">Explore Places</a>
+        <a href="#budget" class="nav-item">Trip Estimator</a>
+        <a href="#inquiry" class="nav-item">Local Tips</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="btn-theme-toggle" aria-label="Toggle Theme">
+          <span class="theme-icon">🌙</span>
+          <span class="theme-label">Dark Mode</span>
+        </button>
+
+        <button id="itineraryOpenBtn" class="btn-itinerary-trigger">
+          <span class="icon">📍</span>
+          <span>My Itinerary</span>
+          <span class="badge-count" id="itineraryBadgeCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-backdrop"></div>
+    <div class="hero-content">
+      <div class="hero-pill">🇯🇵 Curated Metropolitan Guide</div>
+      <h1 class="hero-title">Experience the Electric Soul of <span class="highlight">Tokyo</span></h1>
+      <p class="hero-subtitle">
+        From ancient Asakusa shrines to cyber-neon Shibuya alleys, plan your quintessential Tokyo adventure with local transit insight, curated spots, and custom budgeting.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-number">12+</span>
+          <span class="stat-label">Handpicked Spots</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">13</span>
+          <span class="stat-label">Metro Lines</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">4.8★</span>
+          <span class="stat-label">Average Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Exploration Section -->
+  <main class="main-content">
+    <section class="explore-section" id="explore">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-badge">Neighborhoods & Sites</span>
+          <h2 class="section-title">Curated Tokyo Spots</h2>
+          <p class="section-desc">Filter by district mood or search across culinary spots, serene shrines, and futuristic districts.</p>
+        </div>
+
+        <!-- Search Bar & Controls -->
+        <div class="controls-toolbar">
+          <div class="search-input-wrapper">
+            <span class="search-icon">🔍</span>
+            <input 
+              type="text" 
+              id="searchInput" 
+              class="search-input" 
+              placeholder="Search spots, stations, or vibes..." 
+              autocomplete="off"
+            >
+            <button id="searchClearBtn" class="search-clear-btn" title="Clear search">✕</button>
+          </div>
+
+          <div class="category-filters" id="categoryFilters">
+            <button class="filter-pill active" data-category="all">All Spots</button>
+            <button class="filter-pill" data-category="landmark">Iconic Landmarks</button>
+            <button class="filter-pill" data-category="culture">Culture & Parks</button>
+            <button class="filter-pill" data-category="dining">Culinary & Dining</button>
+            <button class="filter-pill" data-category="hidden">Hidden Gems</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Places Grid Layout -->
+      <div class="places-grid-container" id="placesContainer">
+        <div class="places-grid" id="placesGrid">
+          <!-- Places dynamically rendered via app.js -->
+        </div>
+
+        <!-- No Results Fallback -->
+        <div class="no-results-state hidden" id="noResults">
+          <div class="empty-icon">⛩️</div>
+          <h3>No matching Tokyo spots found</h3>
+          <p>Try adjusting your search query or switching to another category filter.</p>
+          <button class="btn btn-secondary" id="resetFilterBtn">Reset Filters</button>
+        </div>
+
+        <!-- Pagination / Load More Footer -->
+        <div class="pagination-footer" id="paginationFooter">
+          <div class="pagination-counter" id="paginationCounter">Showing 6 of 12 spots</div>
+          <button class="btn btn-primary" id="loadMoreBtn">
+            <span>Load More Destinations</span>
+            <span class="btn-arrow">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trip Budget Estimator Section -->
+    <section class="budget-section" id="budget">
+      <div class="budget-card-wrapper">
+        <div class="budget-header">
+          <span class="section-badge">Cost Planning</span>
+          <h2 class="section-title">Tokyo Trip Cost Estimator</h2>
+          <p class="section-desc">Estimate your expenses in Japanese Yen (JPY) based on stay duration, accommodation style, and transit pass.</p>
+        </div>
+
+        <form id="budgetForm" class="budget-calculator-grid">
+          <div class="form-group">
+            <label for="stayDays">Duration of Stay (Days)</label>
+            <input type="number" id="stayDays" class="form-control" min="1" max="30" value="3">
+          </div>
+
+          <div class="form-group">
+            <label for="hotelTier">Accommodation Style</label>
+            <select id="hotelTier" class="form-control">
+              <option value="4500">Capsule Pod Hotel (¥4,500 / night)</option>
+              <option value="11000" selected>Standard City Business Hotel (¥11,000 / night)</option>
+              <option value="26000">Boutique Ryokan / Design Hotel (¥26,000 / night)</option>
+              <option value="55000">5-Star High-Rise Luxury (¥55,000 / night)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="transitPass">Tokyo Transit Pass</label>
+            <select id="transitPass" class="form-control">
+              <option value="800">Tokyo Subway 24-Hour Pass (¥800)</option>
+              <option value="1200">Tokyo Subway 48-Hour Pass (¥1,200)</option>
+              <option value="1500" selected>Tokyo Subway 72-Hour Pass (¥1,500)</option>
+              <option value="760">JR Tokunai 1-Day Pass (¥760)</option>
+              <option value="2000">Suica / Pasmo IC Card Credit (¥2,000)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dailyFoodBudget">Daily Dining & Street Food (¥)</label>
+            <input type="number" id="dailyFoodBudget" class="form-control" min="1000" step="500" value="3500">
+          </div>
+
+          <div class="budget-output-panel">
+            <div class="output-label">Total Estimated Budget</div>
+            <div class="output-amount" id="budgetTotalDisplay">¥45,000</div>
+            <div class="output-subtext" id="budgetBreakdown">Includes hotel, transit ticket & daily ramen/dining allowance.</div>
+            <button type="button" class="btn btn-secondary btn-sm" id="recalcBudgetBtn">Recalculate Estimate</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Local Tips & Inquiry Form Section -->
+    <section class="inquiry-section" id="inquiry">
+      <div class="inquiry-container">
+        <div class="inquiry-text">
+          <span class="section-badge">Community & Questions</span>
+          <h2 class="section-title">Ask a Tokyo Local Specialist</h2>
+          <p class="section-desc">
+            Need guidance navigating the Yamanote line, making izakaya reservations, or booking Ghibli Museum tickets? Send us a quick note.
+          </p>
+          <div class="inquiry-perks">
+            <div class="perk-item">🚅 Yamanote & Subway transfer guidance</div>
+            <div class="perk-item">🍱 Dietary requirements & vegetarian advice</div>
+            <div class="perk-item">🌸 Seasonal cherry blossom & autumn foliage forecasts</div>
+          </div>
+        </div>
+
+        <div class="inquiry-form-card">
+          <form id="inquiryForm" class="inquiry-form" novalidate>
+            <div id="formAlertBox" class="form-alert hidden"></div>
+
+            <div class="form-group">
+              <label for="userName">Full Name</label>
+              <input type="text" id="userName" class="form-control" placeholder="e.g. Alex Mercer" required>
+            </div>
+
+            <div class="form-group">
+              <label for="userEmail">Email Address</label>
+              <input type="email" id="userEmail" class="form-control" placeholder="alex@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="userDistrict">Area of Interest</label>
+              <select id="userDistrict" class="form-control">
+                <option value="Shibuya & Harajuku">Shibuya & Harajuku</option>
+                <option value="Shinjuku & Kabukicho">Shinjuku & Kabukicho</option>
+                <option value="Asakusa & Ueno">Asakusa & Ueno</option>
+                <option value="Akihabara & Kanda">Akihabara & Kanda</option>
+                <option value="General Tokyo Inquiries">General Tokyo Inquiries</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="userNote">Your Question / Travel Dates</label>
+              <textarea id="userNote" class="form-control" rows="3" placeholder="Tell us what you'd love to know..." required></textarea>
+            </div>
+
+            <button type="submit" id="submitInquiryBtn" class="btn btn-primary btn-block">
+              <span>Send Local Travel Inquiry</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Place Detail Modal Dialog -->
+  <div class="modal-overlay hidden" id="placeModal">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close dialog">✕</button>
+      
+      <div class="modal-hero-img-wrap">
+        <img src="" alt="Place photo" id="modalImage" class="modal-hero-img">
+        <div class="modal-category-badge" id="modalCategory">Category</div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-title-row">
+          <div>
+            <h2 class="modal-title" id="modalTitle">Place Title</h2>
+            <div class="modal-subtitle" id="modalJapaneseName">日本語</div>
+          </div>
+          <div class="modal-rating-badge">
+            <span class="star-icon">★</span>
+            <span id="modalRating">4.8</span>
+          </div>
+        </div>
+
+        <div class="modal-meta-grid">
+          <div class="meta-item">
+            <span class="meta-icon">🚇</span>
+            <div>
+              <div class="meta-label">Nearest Station</div>
+              <div class="meta-val" id="modalStation">Shibuya Station</div>
+            </div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">⏱️</span>
+            <div>
+              <div class="meta-label">Hours / Duration</div>
+              <div class="meta-val" id="modalHours">09:00 - 20:00</div>
+            </div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">🎟️</span>
+            <div>
+              <div class="meta-label">Admission Fee</div>
+              <div class="meta-val" id="modalAdmission">Free Entry</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="modal-description" id="modalDescription">Detailed place description will appear here.</p>
+
+        <div class="modal-tags" id="modalTags">
+          <!-- Tags inserted dynamically -->
+        </div>
+
+        <!-- Community Review Submissions -->
+        <div class="modal-reviews-section">
+          <h3 class="reviews-heading">Visitor Impressions & Ratings</h3>
+          <div class="reviews-list" id="modalReviewsList">
+            <!-- Review items inserted dynamically -->
+          </div>
+
+          <!-- Add Review Form -->
+          <div class="add-review-box">
+            <h4>Leave a Quick Rating</h4>
+            <div class="add-review-row">
+              <input type="text" id="reviewAuthorInput" class="form-control" placeholder="Your name (optional)">
+              <select id="reviewRatingInput" class="form-control select-rating">
+                <option value="5">5 Stars ★★★★★</option>
+                <option value="4">4 Stars ★★★★☆</option>
+                <option value="3">3 Stars ★★★☆☆</option>
+                <option value="2">2 Stars ★★☆☆☆</option>
+                <option value="1">1 Star ★☆☆☆☆</option>
+              </select>
+              <button class="btn btn-secondary" id="submitReviewBtn">Add Rating</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions-bar">
+          <button class="btn btn-primary" id="modalSaveBtn">
+            <span>Bookmark to Itinerary</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Itinerary Off-Canvas Drawer -->
+  <div class="drawer-overlay hidden" id="itineraryOverlay">
+    <div class="drawer-panel" id="itineraryDrawer">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <h3 class="drawer-title">📍 My Tokyo Day Plan</h3>
+          <span class="drawer-subtitle">Saved places for your personalized tour</span>
+        </div>
+        <button class="drawer-close-btn" id="itineraryCloseBtn" aria-label="Close itinerary">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="itinerary-items" id="itineraryList">
+          <!-- Saved items rendered dynamically -->
+        </div>
+        <div class="itinerary-empty hidden" id="itineraryEmpty">
+          <div class="empty-icon">🗺️</div>
+          <h4>Your Itinerary is Empty</h4>
+          <p>Browse places and tap "Bookmark to Itinerary" to pin spots to your custom travel list.</p>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button class="btn btn-danger btn-sm" id="clearItineraryBtn">Clear All Saved</button>
+        <button class="btn btn-primary" id="printItineraryBtn">Print / Export Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification hidden" id="toastNotification">
+    <span class="toast-icon">✨</span>
+    <span class="toast-message" id="toastMessage">Action completed successfully</span>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div class="brand-logo footer-logo">
+          <span class="logo-kanji">東京</span>
+          <span class="logo-text">UrbanPulse Tokyo</span>
+        </div>
+        <p class="footer-tagline">Autonomous traveler city guide built for deep urban exploration.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Key Districts</h4>
+        <ul class="footer-links">
+          <li><a href="#explore">Shibuya & Harajuku</a></li>
+          <li><a href="#explore">Shinjuku & Kabukicho</a></li>
+          <li><a href="#explore">Asakusa Historic Ward</a></li>
+          <li><a href="#explore">Toyosu & Odaiba Bay</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Transit Tips</h4>
+        <ul class="footer-links">
+          <li><a href="#budget">Tokyo Metro Pass Guide</a></li>
+          <li><a href="#budget">Yamanote Line Loop</a></li>
+          <li><a href="#inquiry">Local Etiquette & Wi-Fi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; UrbanPulse Tokyo Guide. Contest challenge codebase.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
